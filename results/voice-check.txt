@@ -1,0 +1,74 @@
+Cue 001  raw 4.880 s  voiced 3.819 s  cuts 0  gain 1.04
+Cue 002  raw 3.200 s  voiced 2.550 s  cuts 0  gain 0.89
+Cue 003  raw 3.200 s  voiced 2.950 s  cuts 1  gain 0.97
+Cue 004  raw 1.920 s  voiced 1.920 s  cuts 0  gain 0.92
+Cue 005  raw 3.760 s  voiced 3.760 s  cuts 0  gain 1.13
+Cue 006  raw 3.440 s  voiced 3.440 s  cuts 0  gain 1.02
+Cue 007  raw 3.040 s  voiced 3.040 s  cuts 0  gain 1.09
+Cue 008  raw 5.520 s  voiced 4.670 s  cuts 1  gain 0.94
+Cue 009  raw 3.040 s  voiced 3.040 s  cuts 0  gain 1.05
+Cue 010  raw 5.440 s  voiced 4.563 s  cuts 0  gain 0.88
+10/65  litho  00:00:39,022
+Cue 011  raw 2.960 s  voiced 2.960 s  cuts 0  gain 0.97
+Cue 012  raw 4.240 s  voiced 4.240 s  cuts 0  gain 1.04
+Cue 013  raw 6.080 s  voiced 5.640 s  cuts 1  gain 0.90
+Cue 014  raw 2.560 s  voiced 2.560 s  cuts 0  gain 0.99
+Cue 015  raw 5.840 s  voiced 5.150 s  cuts 1  gain 0.99
+Cue 016  raw 2.480 s  voiced 2.480 s  cuts 0  gain 0.92
+Cue 017  raw 3.040 s  voiced 3.040 s  cuts 0  gain 0.93
+Cue 018  raw 3.680 s  voiced 3.680 s  cuts 0  gain 1.03
+Cue 019  raw 4.960 s  voiced 4.960 s  cuts 0  gain 0.98
+Cue 020  raw 4.480 s  voiced 4.480 s  cuts 0  gain 1.00
+20/65  tune  00:01:22,482
+Cue 021  raw 3.120 s  voiced 3.120 s  cuts 0  gain 1.02
+Cue 022  raw 4.480 s  voiced 4.480 s  cuts 0  gain 0.99
+Cue 023  raw 4.880 s  voiced 4.880 s  cuts 0  gain 0.94
+Cue 024  raw 4.080 s  voiced 3.890 s  cuts 1  gain 0.93
+Cue 025  raw 3.360 s  voiced 3.040 s  cuts 1  gain 0.89
+Cue 026  raw 4.240 s  voiced 4.240 s  cuts 0  gain 0.94
+Cue 027  raw 2.480 s  voiced 2.480 s  cuts 0  gain 1.10
+Cue 028  raw 4.640 s  voiced 4.640 s  cuts 0  gain 1.05
+Cue 029  raw 3.600 s  voiced 3.600 s  cuts 0  gain 1.02
+Cue 030  raw 3.280 s  voiced 3.280 s  cuts 0  gain 0.92
+30/65  floor  00:02:04,092
+Cue 031  raw 4.880 s  voiced 4.880 s  cuts 0  gain 0.93
+Cue 032  raw 5.280 s  voiced 5.280 s  cuts 0  gain 1.01
+Cue 033  raw 3.280 s  voiced 3.280 s  cuts 0  gain 1.04
+Cue 034  raw 2.720 s  voiced 2.720 s  cuts 0  gain 1.03
+Cue 035  raw 3.040 s  voiced 3.040 s  cuts 0  gain 0.89
+Cue 036  raw 4.960 s  voiced 4.960 s  cuts 0  gain 0.94
+Cue 037  raw 3.840 s  voiced 3.840 s  cuts 0  gain 0.99
+Cue 038  raw 2.960 s  voiced 2.960 s  cuts 0  gain 1.01
+Cue 039  raw 4.880 s  voiced 4.512 s  cuts 0  gain 1.05
+Cue 040  raw 5.920 s  voiced 4.840 s  cuts 1  gain 0.95
+40/65  pulse  00:02:48,153
+Cue 041  raw 4.320 s  voiced 4.320 s  cuts 0  gain 1.01
+Cue 042  raw 3.520 s  voiced 2.792 s  cuts 0  gain 0.79
+Cue 043  raw 3.600 s  voiced 3.600 s  cuts 0  gain 1.01
+Cue 044  raw 3.200 s  voiced 2.900 s  cuts 1  gain 0.90
+Cue 045  raw 2.880 s  voiced 2.880 s  cuts 0  gain 1.03
+Cue 046  raw 3.360 s  voiced 3.210 s  cuts 1  gain 0.84
+Cue 047  raw 3.680 s  voiced 3.120 s  cuts 1  gain 0.93
+Cue 048  raw 4.640 s  voiced 4.640 s  cuts 0  gain 1.01
+Cue 049  raw 4.080 s  voiced 4.080 s  cuts 0  gain 1.05
+Cue 050  raw 5.520 s  voiced 4.900 s  cuts 2  gain 0.99
+50/65  sweep  00:03:28,695
+Cue 051  raw 4.000 s  voiced 4.000 s  cuts 0  gain 1.09
+Cue 052  raw 3.760 s  voiced 3.760 s  cuts 0  gain 0.99
+Cue 053  raw 2.080 s  voiced 2.080 s  cuts 0  gain 1.13
+Cue 054  raw 4.080 s  voiced 4.080 s  cuts 0  gain 1.02
+Cue 055  raw 5.040 s  voiced 5.040 s  cuts 0  gain 1.00
+Cue 056  raw 5.200 s  voiced 5.030 s  cuts 1  gain 1.06
+Cue 057  raw 6.720 s  voiced 5.240 s  cuts 1  gain 0.85
+Cue 058  raw 5.920 s  voiced 5.550 s  cuts 1  gain 1.00
+Cue 059  raw 5.600 s  voiced 5.600 s  cuts 0  gain 1.05
+Cue 060  raw 4.720 s  voiced 4.720 s  cuts 0  gain 0.93
+60/65  choose  00:04:18,125
+Cue 061  raw 4.800 s  voiced 4.800 s  cuts 0  gain 1.09
+Cue 062  raw 5.600 s  voiced 5.130 s  cuts 1  gain 0.85
+Cue 063  raw 3.520 s  voiced 3.520 s  cuts 0  gain 0.85
+Cue 064  raw 2.880 s  voiced 2.880 s  cuts 0  gain 1.02
+Cue 065  raw 2.640 s  voiced 2.640 s  cuts 0  gain 0.90
+65/65  outro  00:04:40,535
+19 shots, 12371612 frames, 280.535420 s
+Mix peak -3.96 dBFS, RMS -19.99 dBFS, narration -20.05 dBFS, score -39.07 dBFS

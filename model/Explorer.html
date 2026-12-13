@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>托起，还是吊起？｜六自由度主动隔振</title>
+<style>
+:root{--bg:#06121f;--paper:#0a1a2a;--d:#54e5da;--s:#ffaa68;--ink:#eff8ff;--sub:#b2c5d6;--faint:#88a3bc;--line:#25394d;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 75% 650px at 72% 2%,#112b3d80,transparent),var(--bg);color:var(--ink);font:16px/1.78 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.wrap{margin:auto;max-width:1320px;width:90%}
+a{color:inherit;text-decoration:none}
+a:hover,.chapter button:hover,summary:hover{color:var(--d)}
+button,input,summary{cursor:pointer}
+button{font:inherit;color:inherit;padding:0;border:0;background:transparent}
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
+p{margin:.8em 0;color:var(--sub)}
+b,strong{font-weight:600;color:var(--ink)}
+header,nav,.brand,.row,.headline,.legend,.chapter,.metric,.tablist{display:flex;align-items:center}
+header{height:80px;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{gap:14px;font-size:17px;font-weight:600}
+.brand span{font:600 19px var(--mono);letter-spacing:.13em;border-right:1px solid #456079;padding-right:14px}
+nav{gap:32px;font-size:14px;color:var(--sub)}
+main>section{border-bottom:1px solid var(--line);padding:clamp(40px,5.4vw,80px) 0}
+.kicker,.idx{color:var(--faint);font:500 13px/1.7 var(--mono);letter-spacing:.1em}
+.idx{color:var(--d);display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.idx:before{content:"";height:1px;width:24px;background:currentColor}
+h1,h2,h3{font-weight:650;margin:0;line-height:1.32;letter-spacing:-.02em}
+h1{font-size:clamp(38px,4.55vw,69px);margin:18px 0 24px;line-height:1.24}
+h2{font-size:clamp(27px,3vw,40px)}
+h3{font-size:20px}
+.d{color:var(--d)}.s{color:var(--s)}
+.hero,.work,.duo,.books{display:grid;gap:clamp(32px,5vw,78px)}
+.hero{grid-template-columns:.79fr 1.21fr;align-items:center}
+.lede{max-width:29em;line-height:1.9}
+.small{font-size:14px;color:var(--faint)}
+.hero .small{margin-bottom:0}
+.jump{display:inline-flex;gap:12px;align-items:center;margin-top:13px;font-size:15px;color:var(--ink);border-bottom:1px solid #67a4b5;padding-bottom:5px}
+.player{position:relative;aspect-ratio:16/9;box-shadow:0 20px 70px #0003;overflow:hidden;border:1px solid #304657;border-radius:8px;background:#081828}
+video{display:block;width:100%;height:100%;object-fit:contain}
+#start{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(0deg,#021221aa 0,transparent 24%,transparent 80%,#03162699 100%)}
+#start[hidden]{display:none}
+#start>svg{width:10%;min-width:46px;transition:transform .25s;filter:drop-shadow(0 5px 10px #0004)}
+#start:hover>svg{transform:scale(1.08)}
+.legend{gap:24px;font-size:14px;white-space:nowrap}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend span:before{content:"";width:18px;border-top:3px solid currentColor}
+.legend .s:before{border-top:3px dashed currentColor}
+#start .legend{position:absolute;inset:6.5% 5% auto;justify-content:space-between;font-size:clamp(12px,1.1vw,16px)}
+#start .legend span:before{border:0}
+.movieInfo{position:absolute;inset:auto 5% 6%;display:flex;justify-content:space-between;font-size:14px;align-items:center}
+.mono{font-family:var(--mono)}
+.chapter{justify-content:space-between;gap:12px;margin-top:17px}
+.chapter button{font-size:14px;color:var(--sub);text-align:left;line-height:1.5}
+.chapter button[aria-current="true"]{color:var(--d)}
+.chapter button span{display:block;font:13px/1.55 var(--mono);color:var(--faint)}
+.headline{justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+.work{grid-template-columns:minmax(284px,.76fr) minmax(0,1.55fr);margin-top:40px;gap:clamp(30px,4vw,62px)}
+.tablist{background:#081625;border:1px solid #304456;padding:4px;border-radius:7px;gap:4px;font-size:14px;flex-wrap:wrap}
+.tablist button{padding:7px 16px;border-radius:4px;flex:1;white-space:nowrap;color:var(--sub)}
+.tablist button:hover{background:#122638}
+.tablist button[aria-pressed=true]{background:#244057;color:#fff}
+.ctrl{display:block}
+.ctrl+.ctrl{margin-top:21px}
+.row{justify-content:space-between;gap:10px}
+output{font:600 21px var(--mono)}
+input[type=range]{width:100%;accent-color:#80b5de;height:18px;margin:14px 0 0}
+.lim{color:var(--faint);font:13px var(--mono)}
+.cases{margin-top:23px;display:flex;gap:8px;flex-wrap:wrap}
+.cases button{padding:6px 12px;border:1px solid #38546b;border-radius:5px;color:var(--sub);font-size:13px}
+.cases button:hover{background:#11304a;color:white}
+.computed{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+.metric{gap:32px;font-size:14px;flex-wrap:wrap}
+.metric span{display:block}
+.metric b{display:inline-block;font:600 clamp(22px,2.2vw,35px)/1.42 var(--mono);color:inherit}
+#answer{font-size:16px;color:white;margin:12px 0 0}
+.charts{min-width:0}
+.chart{display:block;width:100%;overflow:visible;margin:10px 0 0}
+.chart text{fill:var(--sub);font:13px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+#mixed{cursor:crosshair;touch-action:pan-y}
+.readout{background:#0c2032;border-left:2px solid #7097b9;padding:14px 18px;font-size:15px;color:var(--sub);margin-top:10px}
+details{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
+summary{color:var(--sub);font-size:15px;width:max-content;max-width:100%}
+.eq{font:17px/1.8 var(--mono);color:var(--ink)}
+.duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,62px);margin-top:35px}
+.duo .tablist{width:max-content;margin:18px 0 14px;max-width:100%;font-size:13px}
+.duo .tablist button{padding:5px 13px}
+.duo p{font-size:15px}
+.books{grid-template-columns:1fr 1fr;gap:0 6%;margin-top:24px}
+.books a{border-top:1px solid var(--line);padding:20px 0;display:block}
+.books a strong{display:block;margin:5px 0;font-size:18px;color:inherit}
+.books a em{font-style:normal;float:right;color:var(--faint)}
+.books a p{margin:0;font-size:15px}
+footer{padding:30px 0 45px;color:var(--faint);font-size:14px}
+footer .row{flex-wrap:wrap}
+@media(max-width:920px){.hero,.work,.duo{grid-template-columns:1fr}.lede{max-width:none}h1 br{display:none}h1{font-size:clamp(34px,5.5vw,48px)}.hero{gap:30px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:18px}.ctrl+.ctrl,.cases,.computed{margin:0}.computed,.cases{grid-column:1/-1}.metric{gap:46px}.duo{gap:44px}.brand{font-size:15px}nav{gap:17px}.work{margin-top:30px}}
+@media(max-width:670px){header{height:64px}nav{display:none}body{font-size:15px}.controls,.books{grid-template-columns:1fr}.headline{gap:16px}.headline .tablist{width:100%}.tablist button{padding:7px 9px;font-size:13px}.chapter button,.chapter button span{font-size:12px}.chapter{gap:6px;margin-top:12px}.small,.legend,.movieInfo{font-size:13px}.legend{gap:12px}.legend span{gap:5px}.chart text{font-size:12px}.metric{gap:32px}h1{font-size:clamp(29px,8.3vw,40px)}.readout{font-size:14px}.brand svg{width:31px}.brand{gap:10px}output{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}header,main,footer{background:var(--bg);padding:20px}section{break-inside:avoid}.jump,nav,.chapter,.cases{display:none}}
+</style>
+<div class="wrap">
+<header>
+<a class="brand" href="#film"><svg width="41" height="31" viewBox="0 0 41 31" aria-hidden="true"><path d="M0 16h6l4-10 5 20 5-24 5 22 4-11 4 3h8" fill="none" stroke="#54e5da" stroke-width="2" stroke-linejoin="round"/></svg><span>AVIS</span>六自由度主动隔振</a>
+<nav aria-label="页内导航"><a href="#film">影片</a><a href="#inputs">扰动对照</a><a href="#response">动态响应</a><a href="#sources">文献</a></nav>
+</header>
+<main>
+<section id="film" class="hero">
+<div>
+<div class="kicker">01 &nbsp; / &nbsp; 主动隔振研究导览</div>
+<h1>隔振平台，<br><span class="d">托起</span>还是<span class="s">吊起</span>？</h1>
+<p class="lede">这组仿真里，水平地振占主导时，长摆悬挂传入的振动更少。台上反力占主导时，较硬的下支承位移更小、恢复更快。把水平频率调成一样，两者隔离地振的差距就很小了。</p>
+<p class="small">分布式指支点的布置，悬挂式指承重方式。这里的两台都采用四点分布式布置。</p>
+<a class="jump" href="#inputs">调整两种扰动，查看结果 <span aria-hidden="true">↓</span></a>
+</div>
+<div>
+<div class="player">
+<video id="movie" src="AVIS.mp4" playsinline preload="none" poster="data:image/jpeg;base64,@COVER@" aria-label="六自由度主动隔振研究，中文解说">请在同一文件夹中打开 AVIS.mp4。</video>
+<button type="button" id="start" aria-label="播放影片">
+<span class="legend"><span class="d">D &nbsp; 分布式下支承</span><span class="s">S &nbsp; 四点上悬挂</span></span>
+<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#eaf6ff" stroke="white"/><path d="M30 23l20 13-20 13Z" fill="#0d283d"/></svg>
+<span class="movieInfo"><span>中文解说 · Breeze TTS 2</span><span class="mono">@LENGTH@</span></span>
+</button></div>
+<div class="chapter" aria-label="影片章节">
+<button data-time="@SEC_intro@"><span>@AT_intro@</span>两种结构</button>
+<button data-time="@SEC_axes@"><span>@AT_axes@</span>六轴模型</button>
+<button data-time="@SEC_floor@"><span>@AT_floor@</span>单项扰动</button>
+<button data-time="@SEC_mix@"><span>@AT_mix@</span>交点分析</button>
+<button data-time="@SEC_choose@"><span>@AT_choose@</span>选型建议</button>
+</div>
+<p id="missing" hidden class="small">请确认影片 AVIS.mp4 与本页面位于同一目录。下方图表即使没有影片也能使用。</p>
+</div>
+</section>
+<section id="inputs">
+<div class="idx">02 &nbsp; / &nbsp; 数值仿真</div>
+<div class="headline">
+<h2>反力多大时，结果会反转？</h2>
+<div id="mode" class="tablist" role="group" aria-label="水平调谐条件"><button aria-pressed="true">影片参数</button><button aria-pressed="false">都调至 1.2 Hz</button><button aria-pressed="false">阻尼比均调至 0.7</button></div>
+</div>
+<p id="config">两台质量均为 1,200 kg。下支承水平频率为 1.2 Hz，上悬挂等效摆长为 1.2 m，对应约 0.455 Hz。比较同一偏心测点沿 X 方向的位移均方根，数值越小越稳。</p>
+<p class="small">输入频段为 0.2–8 Hz。水平基座位移与台面直接力互不相关，各自的功率谱密度均与 1/f 成正比。所有算例均为理想反馈下的模型预测。</p>
+<div class="work">
+<div class="controls">
+<div class="ctrl"><label class="row" for="ground">水平地振 <output id="gValue" for="ground">100 nm</output></label>
+<input id="ground" type="range" min="0" max="300" step="1" value="100">
+<div class="row lim"><span>0</span><span>300 nm</span></div></div>
+<div class="ctrl"><label class="row" for="force">台面残余力 <output id="fValue" for="force">1.00 mN</output></label>
+<input id="force" type="range" min="0" max="10" step=".01" value="1">
+<div class="row lim"><span>0</span><span>10 mN</span></div></div>
+<div class="cases"><button data-pair="100,0">只看地振</button><button data-pair="0,1">只看反力</button><button data-pair="100,5">较大反力</button><button data-pair="100,1" id="reset">复位</button></div>
+<div class="computed" aria-live="polite">
+<div class="metric">
+<span class="d">D 下支承<br><b id="vD">74.21</b> nm</span>
+<span class="s">S 上悬挂<br><b id="vS">38.57</b> nm</span>
+</div>
+<p id="answer">这组输入下，上悬挂的位移更小。</p>
+</div>
+</div>
+<div class="charts">
+<div class="row"><span class="small">测点位移 RMS / nm</span><div class="legend"><span class="d">D 下支承</span><span class="s">S 上悬挂</span></div></div>
+<svg id="mixed" class="chart" role="img" aria-label="两种支承的测点位移随残余力变化"></svg>
+<div class="readout" id="cross">地振为 100 nm 时，残余力约为 2.61 mN，两者位移相同。该分界只适用于给定参数和输入谱。</div>
+</div>
+</div>
+<details>
+<summary>怎么算出两条曲线？</summary>
+<p>模型将三向平移和三向转动组成六维位姿。测点 P 相对质心的坐标为 (0.78, −0.40, 0.38) m。沿 X 的读数包含质心平移、俯仰与偏航三项。两个方案对竖向采用相同的 1.8 Hz 参数，默认对绝对速度使用相同的质量比例反馈，增益为 2π × 1.4 s⁻¹。第三种模式分别整定增益。</p>
+<p class="eq">x<sub>rms</sub> = √[(T · G)² + (H · F)²]</p>
+<p>G 取地振均方根，单位 nm。F 取同一个 P 点沿 X 施加的残余力均方根，单位 mN。T 是带内加权的位移传递率，H 是带内加权的动柔度，单位 μm/N，数值等于 nm/mN。对每条频响幅值取平方，按对数频率求平均后开方，就得到这些系数。</p>
+<p id="coef"></p><p id="quantiles"></p>
+<p>如果地面运动与残余力相关，还要加入互谱交叉项。选型前应测量实际支承处的输入谱、反力谱、角运动和光学误差，检查作动器力限、行程、支架柔性与测量噪声。</p>
+</details>
+<noscript><p>交互需启用 JavaScript。影片参数下，单独施加 100 nm 地振，下支承与上悬挂位移分别为 72.95 和 24.69 nm。两台都调到 1.2 Hz 时，这两项变为 72.95 和 72.52 nm。</p></noscript>
+</section>
+<section id="response">
+<div class="idx">03 &nbsp; / &nbsp; 影片原始参数</div>
+<div class="headline"><h2>隔离地振与抵抗外力</h2><div class="legend"><span class="d">D 下支承</span><span class="s">S 上悬挂</span></div></div>
+<p>以下图表固定使用影片中的原始调谐和控制增益，独立于上面的滑杆。左侧看不同频率下的稳态响应，右侧看一次短促受力后的恢复过程。</p>
+<div class="duo">
+<div class="charts">
+<h3>哪些频率影响最大？</h3>
+<div class="tablist" id="frequency" role="group" aria-label="频响类型"><button aria-pressed="true">地振传递率</button><button aria-pressed="false">台面动柔度</button></div>
+<div id="fLabel" class="small">位移幅值比 · 无量纲</div>
+<svg id="frf" class="chart" role="img" aria-label="两台的水平地振传递率随频率变化"></svg>
+<p id="frfNote">地振通过支承刚度和阻尼传入。较长的摆降低水平回复刚度，对这组参数的水平隔振有利。</p>
+</div>
+<div class="charts">
+<h3>受力后要等多久？</h3>
+<div class="tablist" id="pulse" role="group" aria-label="时间范围"><button aria-pressed="true">恢复过程</button><button aria-pressed="false">放大尾段</button></div>
+<div id="pLabel" class="small">测点水平位移 / μm</div>
+<svg id="time" class="chart" role="img" aria-label="半正弦脉冲作用后两种平台的位移恢复过程"></svg>
+<p id="pulseNote">施加峰值 1 N、持续 0.25 秒的半正弦力。从受力开始计时，回到 ±100 nm 内并保持，下支承用时约 1.13 秒，上悬挂用时约 5.30 秒。</p>
+</div>
+</div>
+<p class="small">同一反馈增益在长摆上产生更大的等效阻尼比，过阻尼会拖慢恢复。若分别优化控制器和力分配，应重新计算这些指标。模型忽略了结构柔性、传感噪声及作动器饱和，不能由测点位移直接推算光刻套刻误差。</p>
+</section>
+<section id="sources">
+<div class="idx">04 &nbsp; / &nbsp; 研究依据</div>
+<h2>从实机到模型</h2>
+<p>以下资料记录了不同结构和实验条件。它们支持建模思路，未提供两台装置在同一工况下的对照实测。打开外部文献需要联网。</p>
+<div class="books">
+<a href="https://doi.org/10.23919/ACC45564.2020.9147464" target="_blank" rel="noopener"><span class="kicker">BUTLER ET AL. · ACC 2020</span><strong>光刻机的多级隔振 <em>↗</em></strong><p>梳理基座、计量框架和投影光学的传递路径，区分各支承级的功能。</p></a>
+<a href="https://dcc.ligo.org/LIGO-P1200040/public" target="_blank" rel="noopener"><span class="kicker">MATICHARD ET AL. · 2015</span><strong>Advanced LIGO 的主动隔振 <em>↗</em></strong><p>HAM-ISI 采用三组板簧与柔性吊杆，水平固有频率约 1.3 Hz。吊挂本身无法保证极低频率。</p></a>
+<a href="https://doi.org/10.1016/j.ifacol.2016.10.536" target="_blank" rel="noopener"><span class="kicker">BEIJEN ET AL. · IFAC 2016</span><strong>基座运动和载荷直接扰动 <em>↗</em></strong><p>工业隔振器频响辨识与反馈、前馈设计，解释软支承带来的隔振与抗扰取舍。</p></a>
+<a href="https://doi.org/10.1177/14613484251342629" target="_blank" rel="noopener"><span class="kicker">HAIDAR LAKKIS ET AL. · 2025</span><strong>光学惯性传感与低频限制 <em>↗</em></strong><p>六自由度试验揭示水平倾斜耦合对低频控制的限制，提示需要独立验证台面运动。</p></a>
+</div>
+</section>
+</main>
+<footer>
+<div class="row"><span>AVIS &nbsp; / &nbsp; 六自由度主动隔振研究 · 2026 年 12 月</span><a href="#film">回到影片 ↑</a></div>
+<p>图表内嵌项目模型输出。原始数据见仓库 results 目录的 summary.txt、frf.csv、sweep.csv、pulse_D.csv、pulse_S.csv 与 uncertainty.csv。模型与独立复核程序位于 model 目录。</p>
+</footer>
+</div>
+<script>
+"use strict";
+const M=@MODEL@;
+const $=id=>document.getElementById(id);
+const movie=$("movie"), chapters=[...document.querySelectorAll("[data-time]")];
+function play(t){
+  $("start").hidden=true;movie.controls=true;
+  if(t!==undefined)movie.currentTime=t;
+  movie.play().catch(()=>{$("missing").hidden=!movie.error;$("start").hidden=false});
+}
+$("start").onclick=()=>play();
+movie.onplaying=()=>{$("start").hidden=true;$("missing").hidden=true};
+movie.onended=()=>{$("start").hidden=false;movie.controls=false};
+movie.onerror=()=>{$("missing").hidden=false};
+chapters.forEach(btn=>btn.onclick=()=>play(+btn.dataset.time));
+movie.ontimeupdate=()=>chapters.forEach((btn,i)=>btn.setAttribute("aria-current",movie.currentTime>=+btn.dataset.time && (!chapters[i+1]||movie.currentTime<+chapters[i+1].dataset.time)));
+const C=["#54e5da","#ffaa68"];
+const str=(id,txt)=>$(id).textContent=txt;
+const line=(a,b,x,y,color="#31485d",dash="")=>'<path d="M'+a+' '+b+' L'+x+' '+y+'" stroke="'+color+'" stroke-dasharray="'+dash+'"/>';
+const label=(x,y,txt,anchor="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+txt+'</text>';
+function chart(id,xt,yt,traces,caption,logx=false,logy=false,cursor=null,mark=null){
+  const W=600,H=323,L=53,R=580,A=18,B=265;
+  const conv=(u,axis,lg)=>lg?Math.log(u/axis[0])/Math.log(axis[axis.length-1]/axis[0]):(u-axis[0])/(axis[axis.length-1]-axis[0]);
+  const X=u=>L+(R-L)*conv(u,xt,logx),Y=v=>B-(B-A)*conv(v,yt,logy);
+  let h='<defs><clipPath id="crop'+id+'"><rect x="52" y="16" width="530" height="251"/></clipPath></defs>';
+  xt.forEach(v=>h+=line(X(v),A,X(v),B)+label(X(v),B+19,v));
+  yt.forEach(v=>h+=line(L,Y(v),R,Y(v))+label(L-9,Y(v)+4,v,"end"));
+  h+=label(R,H-7,caption,"end")+'<g clip-path="url(#crop'+id+')">';
+  if(id==="time"){h+='<rect x="'+L+'" y="'+Y(.1)+'" width="'+(R-L)+'" height="'+Math.max(2,Y(-.1)-Y(.1))+'" fill="#8ab1ec" opacity=".18"/>'}
+  traces.forEach((pts,i)=>{
+    const d=pts.filter(([x,y])=>x>=xt[0]*.995&&x<=xt[xt.length-1]*1.005).map(([x,y])=>X(x).toFixed(2)+","+Y(y).toFixed(2)).join(" ");
+    h+='<polyline points="'+d+'" stroke="'+C[i]+'" stroke-width="2.8" fill="none" stroke-linejoin="round" '+(i?'stroke-dasharray="9 4"':'')+'/>';
+  });
+  if(mark!==null)h+=line(X(mark),A,X(mark),B,"#e9f2ff","3 5");
+  if(cursor){h+=line(X(cursor[0]),A,X(cursor[0]),B,"#b4c2d7");cursor.slice(1).forEach((y,i)=>h+='<circle cx="'+X(cursor[0])+'" cy="'+Y(y)+'" r="5" stroke="#06121f" stroke-width="2" fill="'+C[i]+'"/>')}
+  $(id).setAttribute("viewBox","0 0 "+W+" "+H);$(id).innerHTML=h+"</g>";
+}
+function toggle(id,fn){
+  const buttons=[...$(id).querySelectorAll("button")];
+  const update=i=>{buttons.forEach((b,j)=>b.setAttribute("aria-pressed",j===i));fn(i)};
+  buttons.forEach((b,i)=>b.onclick=()=>update(i));update(0);return update;
+}
+let mode=0;
+const orig=$("config").textContent;
+function render(){
+ const g=+$("ground").value,f=+$("force").value;
+ const k=[M.base,M.equal,M.tuned][mode];
+ const value=(i,u)=>Math.hypot(g*k[i],u*k[2+i]),vd=value(0,f),vs=value(1,f);
+ str("gValue",g+" nm");str("fValue",f.toFixed(2)+" mN");
+ str("vD",vd.toFixed(2));str("vS",vs.toFixed(2));
+ str("answer",Math.abs(vd-vs)<.005?"测点位移差小于 0.005 nm。":"这组输入下，"+(vd<vs?"下支承":"上悬挂")+"的位移更小。");
+ const diff=(k[0]**2-k[1]**2)/(k[3]**2-k[2]**2),crit=diff>0&&g>0?g*Math.sqrt(diff):null;
+ str("cross",g===0?"基座静止，仅比较外力柔度。残余力为零时，两台位移均为零。":crit===null?"这一组参数下，悬挂台的带内传递率和动柔度都略低，没有正的交点。":("地振为 "+g+" nm 时，反力约为 "+crit.toFixed(2)+" mN，两者位移相同。低于分界时上悬挂占优，高于分界时下支承占优。"));
+ str("config",[orig,"两台水平频率均为 1.2 Hz，保留不同支点高度及重力项。此处假定可以调节等效水平刚度，其余条件与基准算例相同。","两台保留原有支承，在水平单轴近似下分别调整反馈增益，使名义阻尼比均为 0.70。下支承和上悬挂分别取 9.802 和 3.716 s⁻¹。"][mode]);
+ str("coef","本组的 T（下支承 / 上悬挂）为 "+k.slice(0,2).map(x=>x.toFixed(4)).join(" / ")+"，H 为 "+k.slice(2).map(x=>x.toFixed(2)).join(" / ")+" μm/N。");
+ str("quantiles","主算例另作 500 组参数抽样。固定原反馈增益、地振 100 nm 时，分界的第 5、50、95 百分位为 "+M.q.map(v=>v.toFixed(2)).join("、")+" mN。该范围取决于抽样设置。");
+ const step=Math.ceil(Math.max(value(0,10),value(1,10))/100)*20;
+ const curves=[0,1].map(i=>Array.from({length:201},(_,j)=>[j/20,value(i,j/20)]));
+ chart("mixed",[0,2,4,6,8,10],[0,1,2,3,4,5].map(i=>i*step),curves,"残余力 RMS / mN",false,false,[f,vd,vs],crit);
+}
+const choose=toggle("mode",i=>{mode=i;render()});
+$("ground").oninput=$("force").oninput=render;
+document.querySelectorAll("[data-pair]").forEach(btn=>btn.onclick=()=>{const pair=btn.dataset.pair.split(",");$("ground").value=pair[0];$("force").value=pair[1];if(btn.id==="reset")choose(0);else render()});
+function selectForce(e){
+  const p=$("mixed").getBoundingClientRect();
+  $("force").value=Math.max(0,Math.min(10,((e.clientX-p.left)*600/p.width-53)*10/527));render();
+}
+$("mixed").onpointerdown=selectForce;
+$("mixed").onpointermove=e=>{if(e.buttons===1)selectForce(e)};
+const initial=$("frfNote").textContent,initialPulse=$("pulseNote").textContent;
+toggle("frequency",i=>{
+ chart("frf",[.2,.5,1,2,4,8],i?[.3,1,3,10,30,100]:[.005,.01,.03,.1,.3,1,2],M.data.map(r=>r.frf.map(a=>[a[0],a[1+i]])),"频率 / Hz",true,true);
+ str("fLabel",i?"动柔度 / μm·N⁻¹":"位移幅值比 · 无量纲");
+ str("frfNote",i?"反力直接施加于测点。低频时较硬的下支承更能抵抗外力，个别频带内优劣会反转。":initial);
+});
+toggle("pulse",i=>{
+ chart("time",i?[1,2,3,4,5,6]:[0,1,2,3,4,5,6],i?[-.2,0,.2,.4,.6,.8,1]:[-2,0,4,8,12,16],M.data.map(r=>r.time),"时间 / s");
+ str("pulseNote",i?"浅蓝色区域为 ±0.10 μm。纵轴已放大，早期大位移超出视窗。长摆在这组增益下过阻尼，尾段恢复慢。":initialPulse);
+});
+</script>
+</html>
