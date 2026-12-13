@@ -1,10 +1,33 @@
 # 托起，还是吊起？｜六自由度主动隔振
 
-[播放影片](output/AVIS.mp4)　·　[打开离线交互导览](output/研究导览.html)　·　[阅读研究报告](research/report.md)　·　[中文字幕](output/旁白.srt)　·　[发布封面](output/AVIS-cover.jpg)　·　[视频标题、简介与章节](output/AVIS-publish.txt)
+[下载影片](https://github.com/liuyinchu/avis-ai-video/releases/download/avis-2026-12-13/AVIS.mp4)　·　[打开离线交互导览](output/研究导览.html)　·　[阅读研究报告](research/report.md)　·　[中文字幕](output/旁白.srt)　·　[发布封面](output/AVIS-cover.jpg)　·　[视频标题、简介与章节](output/AVIS-publish.txt)
 
 ![分布式下支承与四点上悬挂](output/AVIS-cover.jpg)
 
 **先看振动从哪里来。** 本文仿真中，长摆悬挂传入的水平地振较少，较硬的分布式下支承更能抵抗低频直接力、脉冲后恢复更快。把两者调成相同的水平频率，地振差距大幅缩小。若实际设备反力谱或控制整定改变，排序也能改变。分布式与悬挂式可以同时成立。
+
+## 下载与恢复
+
+[打开本次发布页](https://github.com/liuyinchu/avis-ai-video/releases/tag/avis-2026-12-13)，按用途选择下载内容。
+
+| 文件 | 内容 |
+|---|---|
+| [AVIS.mp4](https://github.com/liuyinchu/avis-ai-video/releases/download/avis-2026-12-13/AVIS.mp4) | 1080p 中文成片，Breeze TTS 2 配音 |
+| [AVIS-delivery.zip](https://github.com/liuyinchu/avis-ai-video/releases/download/avis-2026-12-13/AVIS-delivery.zip) | 推荐下载。完整交付工程含成片、研报、离线交互导览、封面、文案、分镜、配音、源码及数据 |
+| [AVIS-workspace.zip](https://github.com/liuyinchu/avis-ai-video/releases/download/avis-2026-12-13/AVIS-workspace.zip) | 制作目录快照。包含交付包、历史版本、封面母图、配乐和旁白素材、无声片及制作中间文件。包含隐藏的 .build 目录 |
+| [AVIS-Tingting.zip](https://github.com/liuyinchu/avis-ai-video/releases/download/avis-2026-12-13/AVIS-Tingting.zip) | 早期系统配音版本，独立保存 |
+
+Git 主分支保留可编辑工程、声源和文档。GitHub 自动生成的 Source code 压缩包不含大视频。仅克隆主分支时，请将下载的成片放在 output/AVIS.mp4，或按下文重新渲染。原交付包中的 SHA256SUMS 与包内文件配套，主分支清单针对 Git 里的版本。
+
+**完整性核对**　把 [release.sha256](https://github.com/liuyinchu/avis-ai-video/releases/download/avis-2026-12-13/release.sha256) 与对应附件放在同一目录。在 macOS 上，执行下列命令核对工作区快照，解压到独立目录，并检查所有项目文件。需另下载同页的 [AVIS-workspace.sha256](https://github.com/liuyinchu/avis-ai-video/releases/download/avis-2026-12-13/AVIS-workspace.sha256)。
+
+~~~sh
+grep '  AVIS-workspace.zip$' release.sha256 | shasum -a 256 -c -
+unzip -q AVIS-workspace.zip -d restored-avis
+(cd restored-avis && shasum -a 256 -c ../AVIS-workspace.sha256)
+~~~
+
+快照不含空的原 Git 元数据、浏览器测试配置、带本机路径的调试日志及临时锁文件。原项目没有提交历史。研究用途的旁白许可说明见[配音记录](film/breeze/README.md)。
 
 ## 第一次打开
 
